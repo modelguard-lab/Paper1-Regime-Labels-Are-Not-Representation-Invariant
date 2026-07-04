@@ -122,7 +122,7 @@ If it still crashes, set `grid.n_jobs: 1` or `grid.n_jobs: 2` in
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+AGPL-3.0-or-later. See [LICENSE](LICENSE).
 
 ## Citation
 
