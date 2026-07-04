@@ -1,4 +1,4 @@
-# Paper 1: Representation Dependence of Market State Identification
+# Paper 1: Regime Labels Are Not Representation-Invariant
 
 **Question**: Can market states be identified as stable statistical objects?
 
