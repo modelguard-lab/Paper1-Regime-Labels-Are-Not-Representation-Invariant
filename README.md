@@ -95,7 +95,7 @@ Robustness (K-sweep) outputs are written under `outputs/<asset>/robustness/K_<N>
 
 ### Core thesis evidence (states are not invariant)
 
-- **Cross-representation agreement** (ARI/NMI): show low/moderate agreement across “reasonable” representations.
+- **Cross-representation agreement** (ARI/NMI): show low/moderate agreement across "reasonable" representations.
 - **Temporal stability** (consecutive-window ARI/NMI on disjoint segments): show drift over time without overlap inflation.
 - **Semantic drift**: show that state meanings (risk profiles) shift across representations.
 
@@ -107,7 +107,7 @@ Report `rep_a` vs `rep_a_unscaled`:
 - Any systematic shift in semantic profiles
 
 Interpretation template:
-> “Even holding the feature set fixed, standardization changes the inferred state structure, reinforcing that ‘market states’ are representation-dependent.”
+> "Even holding the feature set fixed, standardization changes the inferred state structure, reinforcing that 'market states' are representation-dependent."
 
 ### Fit diagnostics (non-central, optional)
 
@@ -126,5 +126,4 @@ AGPL-3.0-or-later. See [LICENSE](LICENSE).
 
 ## Citation
 
-If you use this code, please cite the paper and/or this repository.
-See [CITATION.cff](CITATION.cff).
+If you use this code, please cite the accompanying paper and/or this repository. See [CITATION.cff](CITATION.cff).
