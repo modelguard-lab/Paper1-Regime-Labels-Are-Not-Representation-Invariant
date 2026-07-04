@@ -24,7 +24,8 @@ pip install -r requirements.txt
 Use the unified runner:
 
 ```bash
-python run.py
+python run.py        # full experiment pipeline
+python run.py all    # pipeline + all post-hoc analyses (reproduces every paper table and figure)
 ```
 
 **Implementation note**: Code is self-contained under `src/`.
