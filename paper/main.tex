@@ -56,7 +56,7 @@
 \cortext[cor1]{Corresponding author: Ruili Wang}
 
 \affiliation[1]{organization={School of Mathematical and Computational Sciences\\Massey University},
-            city={Auckland},
+            city={Albany, Auckland},
             country={New Zealand}}
 
 \affiliation[2]{organization={Bond Business School\\Bond University},
@@ -67,13 +67,14 @@
 \begin{abstract}
 \textit{Background and gap.} Regime-switching models inform portfolio allocation, risk management, hedging, and regulatory capital decisions, yet validation typically evaluates a single specification and rarely tests whether inferred regime labels remain stable across alternative but equally defensible data representations. Basel~IV and SR~11-7 require structural stability across admissible specifications.
 \textit{Contribution.} We provide the first systematic audit of representation invariance for discrete-state regime models, measuring partition agreement by the Adjusted Rand Index (ARI) and risk-ordering agreement by a matching-free rank-aligned metric calibrated against a $1/K$ null.
-\textit{Method.} We study Bitcoin (BTC-USD), gold (GLD), the S\&P~500 Index, and U.S.\ Treasury bonds (IEF) under four model classes (HMM, GMM, k-means, spectral) at $K\in\{2,3,4,5\}$. Eight representations (seven for all assets, one VIX-based for S\&P~500 only) vary in standardisation, feature subset, rolling horizon, volatility estimator, and information source. A step-size sweep separates regime persistence from window overlap.
+\textit{Method.} We study Bitcoin (BTC-USD), gold (GLD), the S\&P~500 Index, and U.S.\ Treasury bonds (IEF) under four model classes (HMM, GMM, k-means, spectral) at $K\in\{2,3,4,5\}$. Eight representations (seven for all assets, one VIX-based for the S\&P~500 only) vary in standardisation, feature subset, rolling horizon, volatility estimator, and information source. A step-size sweep separates regime persistence from window overlap.
 \textit{Findings.} Regime labels are not representation-invariant: cross-representation ARI is $0.34$--$0.43$ under HMM and GMM (non-parametric benchmarks confirm the same pattern at $0.29$--$0.47$), well below the $0.65$ poor-recovery threshold. The instability persists across state numbers ($K\in\{2,3,4,5\}$) and at non-overlapping windows, so it is not merely an artefact of temporal dependence or model choice. Top-1 risk-ordering Jaccard at $K=3$ is $0.47$ against a $1/K=0.20$ null, a $2.4\times$ excess comparable to the partition signal.
 \textit{Significance.} Representation uncertainty is economically material: regime-conditional CVaR diverges by $39$--$73\%$ of unconditional CVaR on average and approaches $300\%$ in COVID-19 stress (BTC-USD HMM peak $299\%$). Reliance on a single specification understates model risk and can lead to materially different risk-management decisions. We advocate cross-representation stability diagnostics and representation envelopes as complements to temporal backtesting for model risk governance and regulatory validation; the registered admissible class (Supplementary Section~\ref{app:scope}) is narrow, so the reported ARI is a conservative upper bound.
 \end{abstract}
 
 \begin{keyword}
 Basel IV \sep model risk governance \sep representation uncertainty \sep regime inference \sep non-stationarity \sep adjusted rand index
+\JEL C58 \sep G17 \sep C52 \sep G32
 \end{keyword}
 
 \end{frontmatter}
@@ -214,7 +215,7 @@ HMM & 0.351 $\pm$ 0.033 & 0.421 $\pm$ 0.028 \\
 
 \subsection{Step sensitivity and overlap}
 
-We vary step $\in\{21, 63, 126, 252\}$ at fixed $W=252$ to separate persistence from overlap inflation (Table~\ref{tab:step_sensitivity}). At step$=21$ (92\% overlap) the overlap metric is $0.616$ vs $0.406$ disjoint, a $0.21$ overlap-inflation gap; cross-rep ARI is flat at $0.38$ across all step sizes, so the disagreement is not an overlap artefact and persists at non-overlapping windows (Fig.~\ref{fig:disagree_ts}). Supplementary Figure~\ref{fig:rep_conflict} illustrates two representations disagreeing on \SPX{} through COVID-19.
+We vary step $\in\{21, 63, 126, 252\}$ at fixed $W=252$ to separate persistence from overlap inflation (Table~\ref{tab:step_sensitivity}). At step$=21$ (92\% overlap) the overlap metric is $0.616$ vs $0.406$ disjoint, a $0.21$ overlap-inflation gap; cross-rep ARI is flat at $0.38$ across all step sizes, so the disagreement is not an overlap artefact and persists at non-overlapping windows. Supplementary Figure~\ref{fig:rep_conflict} illustrates two representations disagreeing on \SPX{} through COVID-19 (see Fig.~\ref{fig:disagree_ts}).
 
 % source: outputs/step_sweep_summary.csv
 \begin{table}[!htbp]
@@ -337,6 +338,10 @@ The complete reproducibility capsule (data + code + locked dependency versions) 
 
 Daily price data are obtained from Yahoo Finance via the Python package \texttt{yfinance}. The complete experiment code, data-processing pipeline, and processed outputs that produced the tables and figures in this paper are released at \url{https://github.com/modelguard-lab/Paper1-Regime-Labels-Are-Not-Representation-Invariant}. The productized diagnostic tool derived from this paper's findings is available separately as \textbf{mrv-lib} (see Code Availability below).
 
+\section*{CRediT authorship contribution statement}
+
+\textbf{Kai Zheng:} Writing -- original draft, Validation, Software, Methodology, Investigation, Formal analysis, Data curation, Conceptualization. \textbf{Rand Low:} Writing -- review \& editing, Supervision, Methodology, Conceptualization. \textbf{Ruili Wang:} Writing -- review \& editing, Supervision, Methodology, Project administration.
+
 \section*{Declaration of competing interest}
 
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
@@ -344,6 +349,8 @@ The authors declare that they have no known competing financial interests or per
 \section*{Acknowledgements}
 
 This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+All authors approved the version of the manuscript to be published.
 
 \section*{Code availability}
 
