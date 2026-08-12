@@ -123,8 +123,8 @@ If it still crashes, set `grid.n_jobs: 1` or `grid.n_jobs: 2` in
 
 ## License
 
-- **Code** (`src/`, `tests/`, `run.py`, configuration): MIT. See [LICENSE](LICENSE).
-- **Manuscript text and figures**: not covered by the MIT grant. Reuse of the published article follows the publisher's copyright agreement; see the DOI for the version of record.
+- **Code** (`src/`, `tests/`, `run.py`, configuration): Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+- **Manuscript text and figures**: not covered by the Apache-2.0 grant. Reuse of the published article follows the publisher's copyright agreement; see the DOI for the version of record.
 - **Data**: this repository ships download and preparation scripts, not redistributed vendor data. Anything retrieved through those scripts remains subject to its original provider's terms.
 
 ## Citation
