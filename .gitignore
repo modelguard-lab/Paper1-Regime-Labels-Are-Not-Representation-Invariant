@@ -65,3 +65,6 @@ paper/**/*.eps
 *.bak
 *.bak.truncated
 *.tex.bak*
+
+# Review artefacts are local-only, never committed (KB POLICIES P15)
+/review/
